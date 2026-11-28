@@ -1,0 +1,1321 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NAMA TOKO — Kurasi Fashion Kelompok 6</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --paper: #fbf9f5;
+            --surface: #ffffff;
+            --ink: #1c1917;
+            --muted: #57534e;
+            --line: #d6d3d1;
+            --accent: #c2410c;
+            --accent-hover: #9a3412;
+            --shopee: #ee4d2d;
+            --forest: #166534;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--paper);
+            color: var(--ink);
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            line-height: 1.55;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        h1, h2, .serif-title {
+            font-family: 'Fraunces', serif;
+            letter-spacing: -0.02em;
+        }
+
+        /* TOP STRIP */
+        .top-ticker {
+            background: var(--ink);
+            color: var(--paper);
+            font-size: 12px;
+            padding: 8px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .top-ticker span {
+            opacity: 0.85;
+        }
+
+        /* HEADER */
+        header {
+            background: var(--paper);
+            border-bottom: 1px solid var(--ink);
+            position: sticky;
+            top: 0;
+            z-index: 90;
+        }
+
+        .nav-wrap {
+            max-width: 1320px;
+            margin: 0 auto;
+            padding: 16px 28px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            font-family: 'Fraunces', serif;
+            font-size: 26px;
+            font-weight: 700;
+            color: var(--ink);
+            text-decoration: none;
+            display: inline-flex;
+            align-items: baseline;
+            gap: 8px;
+        }
+
+        .logo-sub {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 10px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.14em;
+            color: var(--accent);
+        }
+
+        .nav-menu {
+            display: flex;
+            align-items: center;
+            gap: 24px;
+        }
+
+        .nav-menu a {
+            color: var(--ink);
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 600;
+            border-bottom: 1px solid transparent;
+            padding-bottom: 2px;
+            transition: border-color 0.2s;
+        }
+
+        .nav-menu a:hover {
+            border-bottom-color: var(--ink);
+        }
+
+        .btn-outline-dark {
+            background: transparent;
+            color: var(--ink);
+            border: 1px solid var(--ink);
+            padding: 9px 16px;
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            cursor: pointer;
+            transition: all 0.18s ease;
+        }
+
+        .btn-outline-dark:hover {
+            background: var(--ink);
+            color: var(--paper);
+        }
+
+        .btn-solid-accent {
+            background: var(--accent);
+            color: #fff;
+            border: 1px solid var(--accent);
+            padding: 10px 18px;
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            cursor: pointer;
+            transition: background 0.18s ease;
+        }
+
+        .btn-solid-accent:hover {
+            background: var(--accent-hover);
+        }
+
+        .btn-mini-reset {
+            background: transparent;
+            border: 1px solid var(--line);
+            color: var(--muted);
+            padding: 4px 10px;
+            font-size: 11px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+
+        .btn-mini-reset:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        .btn-del-row {
+            background: transparent;
+            border: 1px solid var(--line);
+            color: var(--muted);
+            padding: 3px 8px;
+            font-size: 11px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .btn-del-row:hover {
+            background: #fef2f2;
+            border-color: #b91c1c;
+            color: #b91c1c;
+        }
+
+        /* EDITORIAL HERO */
+        .hero-editorial {
+            max-width: 1320px;
+            margin: 0 auto;
+            padding: 40px 28px 28px;
+            border-bottom: 1px solid var(--line);
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1.45fr 1fr;
+            gap: 32px;
+            align-items: end;
+        }
+
+        @media (max-width: 860px) {
+            .hero-grid {
+                grid-template-columns: 1fr;
+                gap: 18px;
+            }
+        }
+
+        .issue-tag {
+            display: inline-block;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            color: var(--accent);
+            margin-bottom: 12px;
+        }
+
+        .hero-editorial h1 {
+            font-size: clamp(32px, 5vw, 54px);
+            line-height: 1.08;
+            font-weight: 700;
+            color: var(--ink);
+        }
+
+        .hero-editorial h1 em {
+            font-style: italic;
+            font-weight: 600;
+            color: var(--accent);
+        }
+
+        .hero-side p {
+            color: var(--muted);
+            font-size: 14px;
+            margin-bottom: 18px;
+        }
+
+        .meta-strip {
+            display: flex;
+            gap: 20px;
+            font-size: 12px;
+            color: var(--ink);
+            border-top: 1px solid var(--line);
+            padding-top: 14px;
+        }
+
+        .meta-strip strong {
+            display: block;
+            font-size: 15px;
+            font-family: 'Fraunces', serif;
+        }
+
+        /* FILTER TABS */
+        .filter-strip {
+            max-width: 1320px;
+            margin: 0 auto;
+            padding: 18px 28px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            flex-wrap: wrap;
+            border-bottom: 1px solid var(--line);
+        }
+
+        .filter-tabs {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            background: transparent;
+            border: 1px solid var(--line);
+            color: var(--muted);
+            padding: 7px 14px;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+
+        .tab-btn:hover {
+            border-color: var(--ink);
+            color: var(--ink);
+        }
+
+        .tab-btn.active {
+            background: var(--ink);
+            color: var(--paper);
+            border-color: var(--ink);
+        }
+
+        .slot-indicator {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--muted);
+        }
+
+        /* PRODUCT GRID */
+        .catalog-wrap {
+            max-width: 1320px;
+            margin: 28px auto 72px;
+            padding: 0 28px;
+        }
+
+        .grid-30 {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 18px;
+        }
+
+        @media (max-width: 1120px) {
+            .grid-30 { grid-template-columns: repeat(3, 1fr); }
+        }
+
+        @media (max-width: 640px) {
+            .grid-30 { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+        }
+
+        .card-item {
+            background: var(--surface);
+            border: 1px solid var(--line);
+            display: flex;
+            flex-direction: column;
+            cursor: pointer;
+            transition: transform 0.18s ease, border-color 0.18s ease;
+        }
+
+        .card-item:hover {
+            transform: translateY(-3px);
+            border-color: var(--ink);
+        }
+
+        .card-thumb {
+            position: relative;
+            aspect-ratio: 4 / 5;
+            background: #f3f1ec;
+            overflow: hidden;
+            border-bottom: 1px solid var(--line);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .card-thumb img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+        .card-item:hover .card-thumb img {
+            transform: scale(1.03);
+        }
+
+        .pic-badge {
+            position: absolute;
+            top: 8px;
+            left: 8px;
+            background: var(--paper);
+            color: var(--ink);
+            border: 1px solid var(--ink);
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 0.04em;
+            padding: 3px 7px;
+        }
+
+        .empty-card {
+            background: var(--paper);
+            border-style: dashed;
+            border-color: #a8a29e;
+        }
+
+        .empty-placeholder {
+            text-align: center;
+            padding: 16px;
+            color: #78716c;
+        }
+
+        .empty-placeholder .slot-num {
+            font-family: 'Fraunces', serif;
+            font-size: 22px;
+            display: block;
+            color: #a8a29e;
+            margin-bottom: 4px;
+        }
+
+        .empty-placeholder small {
+            font-size: 11px;
+            display: block;
+        }
+
+        .card-body {
+            padding: 12px 14px 14px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            flex-grow: 1;
+            gap: 10px;
+        }
+
+        .card-name {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--ink);
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .card-foot {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1px solid #f0ede6;
+            padding-top: 8px;
+        }
+
+        .card-price {
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--accent);
+        }
+
+        .card-cta-hint {
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--muted);
+        }
+
+        /* MODAL */
+        .modal-backdrop {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(28, 25, 23, 0.7);
+            z-index: 999;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .modal-backdrop.open {
+            display: flex;
+        }
+
+        .modal-panel {
+            background: var(--paper);
+            border: 1px solid var(--ink);
+            max-width: 760px;
+            width: 100%;
+            overflow: hidden;
+        }
+
+        .modal-split {
+            display: grid;
+            grid-template-columns: 1fr 1.15fr;
+        }
+
+        @media (max-width: 680px) {
+            .modal-split { grid-template-columns: 1fr; }
+        }
+
+        .modal-photo {
+            background: #f3f1ec;
+            border-right: 1px solid var(--ink);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 280px;
+        }
+
+        @media (max-width: 680px) {
+            .modal-photo {
+                border-right: none;
+                border-bottom: 1px solid var(--ink);
+            }
+        }
+
+        .modal-photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .modal-content {
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            background: var(--surface);
+        }
+
+        .modal-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .close-btn {
+            background: none;
+            border: 1px solid var(--line);
+            width: 30px;
+            height: 30px;
+            font-size: 18px;
+            cursor: pointer;
+            color: var(--ink);
+        }
+
+        .modal-title {
+            font-family: 'Fraunces', serif;
+            font-size: 20px;
+            line-height: 1.25;
+            margin-bottom: 6px;
+        }
+
+        .modal-price {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--accent);
+            margin-bottom: 14px;
+        }
+
+        .modal-desc {
+            font-size: 13px;
+            color: var(--muted);
+            background: var(--paper);
+            border: 1px solid var(--line);
+            padding: 12px;
+            margin-bottom: 14px;
+            white-space: pre-line;
+        }
+
+        .modal-cta-text {
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--forest);
+            margin-bottom: 10px;
+        }
+
+        .btn-shopee-go {
+            width: 100%;
+            background: var(--shopee);
+            color: #fff;
+            border: none;
+            padding: 13px 18px;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: opacity 0.15s;
+        }
+
+        .btn-shopee-go:hover {
+            opacity: 0.92;
+        }
+
+        /* ADMIN WORKSPACE */
+        #admin-workspace {
+            display: none;
+            max-width: 1320px;
+            margin: 32px auto 72px;
+            padding: 0 28px;
+        }
+
+        .admin-bar {
+            background: var(--surface);
+            border: 1px solid var(--ink);
+            padding: 22px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+
+        .kpi-row {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+
+        @media (max-width: 900px) {
+            .kpi-row { grid-template-columns: repeat(2, 1fr); }
+        }
+
+        .kpi-box {
+            background: var(--surface);
+            border: 1px solid var(--line);
+            padding: 18px;
+        }
+
+        .kpi-box small {
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--muted);
+            font-weight: 700;
+        }
+
+        .kpi-box .num {
+            font-family: 'Fraunces', serif;
+            font-size: 28px;
+            font-weight: 700;
+            margin: 4px 0;
+        }
+
+        .admin-cols {
+            display: grid;
+            grid-template-columns: 1.4fr 1fr;
+            gap: 24px;
+        }
+
+        @media (max-width: 900px) {
+            .admin-cols { grid-template-columns: 1fr; }
+        }
+
+        .box-card {
+            background: var(--surface);
+            border: 1px solid var(--line);
+            padding: 20px;
+        }
+
+        .box-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 14px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--line);
+        }
+
+        .box-head h3 {
+            font-family: 'Fraunces', serif;
+            font-size: 18px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px;
+        }
+
+        th, td {
+            text-align: left;
+            padding: 9px 8px;
+            border-bottom: 1px solid var(--line);
+        }
+
+        th {
+            font-size: 11px;
+            text-transform: uppercase;
+            color: var(--muted);
+        }
+
+        .field {
+            margin-bottom: 12px;
+        }
+
+        .field label {
+            display: block;
+            font-size: 12px;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .field input, .field select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid var(--line);
+            background: var(--paper);
+            font-size: 13px;
+        }
+
+        /* FOOTER ALA ZALORA */
+        footer {
+            background: #000000;
+            color: #ffffff;
+            padding: 56px 28px 32px;
+            border-top: 1px solid #27272a;
+        }
+
+        .footer-cols {
+            max-width: 1320px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1.5fr 1fr 1fr 1.2fr;
+            gap: 32px;
+        }
+
+        @media (max-width: 860px) {
+            .footer-cols { grid-template-columns: 1fr 1fr; }
+        }
+
+        @media (max-width: 520px) {
+            .footer-cols { grid-template-columns: 1fr; }
+        }
+
+        .footer-mark {
+            font-family: 'Fraunces', serif;
+            font-size: 24px;
+            letter-spacing: 0.04em;
+            margin-bottom: 14px;
+        }
+
+        .footer-about {
+            font-size: 13px;
+            color: #d4d4d8;
+            line-height: 1.7;
+            margin-bottom: 16px;
+        }
+
+        .footer-heading {
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            margin-bottom: 14px;
+            color: #ffffff;
+        }
+
+        .footer-list {
+            list-style: none;
+        }
+
+        .footer-list li {
+            font-size: 13px;
+            color: #d4d4d8;
+            margin-bottom: 9px;
+        }
+
+        .footer-list a {
+            color: #d4d4d8;
+            text-decoration: none;
+        }
+
+        .footer-list a:hover {
+            color: #ffffff;
+            text-decoration: underline;
+        }
+
+        .soc-link {
+            display: inline-block;
+            border: 1px solid #52525b;
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 12px;
+            font-weight: 600;
+            padding: 7px 14px;
+            margin-right: 8px;
+            margin-top: 6px;
+        }
+
+        .soc-link:hover {
+            background: #18181b;
+            border-color: #ffffff;
+        }
+
+        .footer-copy {
+            max-width: 1320px;
+            margin: 36px auto 0;
+            padding-top: 18px;
+            border-top: 1px solid #27272a;
+            text-align: center;
+            font-size: 12px;
+            color: #a1a1aa;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="top-ticker">
+        <span>KURASI RESMI KELOMPOK 6 — DIGITAL MARKETING</span>
+        <span>CHECKOUT LANGSUNG KE SHOPEE • 30 SLOT KATALOG TIM</span>
+    </div>
+
+    <header>
+        <div class="nav-wrap">
+            <a href="#" class="logo" onclick="switchView('store')">
+                NAMA TOKO <span class="logo-sub">Kelompok 06</span>
+            </a>
+            <nav class="nav-menu">
+                <a href="#etalase" onclick="switchView('store')">Katalog (30)</a>
+                <a href="#tentang-kami" onclick="switchView('store')">Tentang Kami</a>
+                <button class="btn-outline-dark" onclick="openAdminGate()">Admin & Mentor</button>
+            </nav>
+        </div>
+    </header>
+
+    <main id="store-view">
+        <section class="hero-editorial">
+            <div class="hero-grid">
+                <div>
+                    <span class="issue-tag">Edisi Kurasi Tim • 6 Anggota</span>
+                    <h1>Gaya harian pilihan, <em>dikurasi</em> langsung oleh tim kami.</h1>
+                </div>
+                <div class="hero-side">
+                    <p>Pilih item yang paling pas dengan gayamu, baca detail singkatnya, lalu lanjutkan transaksi aman di halaman resmi Shopee.</p>
+                    <div class="meta-strip">
+                        <div>
+                            <strong id="hero-active-count">5</strong>
+                            Produk Siap Klik
+                        </div>
+                        <div>
+                            <strong>30</strong>
+                            Total Kotak Tim
+                        </div>
+                        <div>
+                            <strong>6</strong>
+                            PIC Anggota
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="filter-strip" id="etalase">
+            <div class="filter-tabs">
+                <button class="tab-btn active" onclick="applyFilter('all', this)">Semua (30)</button>
+                <button class="tab-btn" onclick="applyFilter('ready', this)">Siap Checkout (5)</button>
+                <button class="tab-btn" onclick="applyFilter('Anggota 1 (Azril)', this)">Anggota 1</button>
+                <button class="tab-btn" onclick="applyFilter('Anggota 2', this)">Anggota 2</button>
+                <button class="tab-btn" onclick="applyFilter('Anggota 3', this)">Anggota 3</button>
+                <button class="tab-btn" onclick="applyFilter('Anggota 4', this)">Anggota 4</button>
+                <button class="tab-btn" onclick="applyFilter('Anggota 5', this)">Anggota 5</button>
+                <button class="tab-btn" onclick="applyFilter('Anggota 6', this)">Anggota 6</button>
+            </div>
+            <div class="slot-indicator" id="slot-summary">Menampilkan 30 dari 30 kotak</div>
+        </section>
+
+        <section class="catalog-wrap">
+            <div class="grid-30" id="grid-30"></div>
+        </section>
+    </main>
+
+    <section id="admin-workspace">
+        <div class="admin-bar">
+            <div>
+                <span class="issue-tag" style="margin-bottom: 4px;">PANEL ANALITIK & MENTOR</span>
+                <h2 style="font-size: 26px;">Rekap Klik & Omzet Kelompok 6</h2>
+            </div>
+            <div style="display: flex; gap: 10px;">
+                <button class="btn-outline-dark" onclick="switchView('store')">← Kembali ke Etalase</button>
+                <button class="btn-solid-accent" onclick="logoutAdmin()">Keluar</button>
+            </div>
+        </div>
+
+        <div class="kpi-row">
+            <div class="kpi-box">
+                <small>Link Aktif</small>
+                <div class="num" id="kpi-active">5</div>
+                <span style="font-size:12px; color:var(--muted);">dari 30 slot produk</span>
+            </div>
+            <div class="kpi-box">
+                <small>Total Klik ke Shopee</small>
+                <div class="num" id="kpi-clicks">0</div>
+                <span style="font-size:12px; color:var(--muted);">otomatis tiap klik checkout</span>
+            </div>
+            <div class="kpi-box">
+                <small>Total Transaksi</small>
+                <div class="num" id="kpi-tx">0</div>
+                <span style="font-size:12px; color:var(--muted);">order tercatat kelompok</span>
+            </div>
+            <div class="kpi-box">
+                <small>Total Omzet Kelompok</small>
+                <div class="num" id="kpi-omzet" style="color: var(--forest);">Rp 0</div>
+                <span style="font-size:12px; color:var(--muted);">akumulasi seluruh anggota</span>
+            </div>
+        </div>
+
+        <div class="admin-cols">
+            <div class="box-card">
+                <div class="box-head">
+                    <h3>Statistik Klik & Terjual per Produk</h3>
+                    <button class="btn-mini-reset" onclick="resetClicks()">Reset Klik</button>
+                </div>
+                <div style="overflow-x: auto;">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Produk</th>
+                                <th>PIC</th>
+                                <th>Klik</th>
+                                <th>Terjual</th>
+                            </tr>
+                        </thead>
+                        <tbody id="perf-tbody"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div>
+                <div class="box-card" style="margin-bottom: 20px;">
+                    <div class="box-head">
+                        <h3>Input Transaksi Masuk</h3>
+                    </div>
+                    <div class="field">
+                        <label>Produk Terjual</label>
+                        <select id="select-prod"></select>
+                    </div>
+                    <div class="field">
+                        <label>Jumlah (Qty)</label>
+                        <input type="number" id="input-qty" value="1" min="1">
+                    </div>
+                    <button class="btn-solid-accent" style="width: 100%;" onclick="addTransaction()">Catat ke Omzet Kelompok</button>
+                </div>
+
+                <div class="box-card">
+                    <div class="box-head">
+                        <h3>Riwayat Produk yang Dibeli</h3>
+                        <button class="btn-mini-reset" onclick="resetTransactions()">Reset Riwayat</button>
+                    </div>
+                    <div style="overflow-x: auto;">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Jam</th>
+                                    <th>Item</th>
+                                    <th>Total</th>
+                                    <th>Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tx-tbody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MODAL DETAIL PRODUK -->
+    <div class="modal-backdrop" id="detail-modal">
+        <div class="modal-panel">
+            <div class="modal-split">
+                <div class="modal-photo" id="m-photo"></div>
+                <div class="modal-content">
+                    <div>
+                        <div class="modal-top">
+                            <span class="pic-badge" style="position:static;" id="m-pic">Anggota 1</span>
+                            <button class="close-btn" onclick="closeModal('detail-modal')">&times;</button>
+                        </div>
+                        <h3 class="modal-title" id="m-title">Judul Produk</h3>
+                        <div class="modal-price" id="m-price">Rp 0</div>
+                        <div class="modal-desc" id="m-desc"></div>
+                    </div>
+                    <div>
+                        <p class="modal-cta-text" id="m-cta"></p>
+                        <button class="btn-shopee-go" id="m-btn">Lanjut Checkout di Shopee →</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL LOGIN ADMIN -->
+    <div class="modal-backdrop" id="login-modal">
+        <div class="modal-panel" style="max-width: 400px;">
+            <div class="modal-content">
+                <div class="modal-top">
+                    <strong style="font-family:'Fraunces',serif; font-size:18px;">Masuk Panel Admin</strong>
+                    <button class="close-btn" onclick="closeModal('login-modal')">&times;</button>
+                </div>
+                <p style="font-size:13px; color:var(--muted); margin-bottom:14px;">Khusus anggota Kelompok 6 & Mentor untuk mengecek klik produk dan omzet.</p>
+                <div class="field">
+                    <label>Password (default: <code>kelompok6</code>)</label>
+                    <input type="password" id="pass-field" placeholder="Masukkan password...">
+                </div>
+                <button class="btn-outline-dark" style="width:100%;" onclick="checkLogin()">Buka Dashboard</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- FOOTER ALA ZALORA -->
+    <footer id="tentang-kami">
+        <div class="footer-cols">
+            <div>
+                <div class="footer-mark">NAMA TOKO</div>
+                <p class="footer-about">
+                    Etalase bersama <strong>Kelompok 6 Digital Marketing</strong> yang menghimpun produk pilihan dari 6 anggota tim dengan alur pembelian langsung melalui Shopee.
+                </p>
+                <p style="font-size:12px; color:#a1a1aa;">
+                    Layanan Informasi Tim • Aktif Setiap Hari (08.00 – 22.00 WIB)
+                </p>
+            </div>
+
+            <div>
+                <div class="footer-heading">TENTANG KAMI</div>
+                <ul class="footer-list">
+                    <li><a href="#etalase">Katalog 30 Produk</a></li>
+                    <li><a href="#tentang-kami">Tentang Kelompok 6</a></li>
+                    <li><a href="#tentang-kami">Panduan Belanja</a></li>
+                    <li><a href="#" onclick="openAdminGate()">Login Admin & Mentor</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <div class="footer-heading">KONTAK ADMIN</div>
+                <ul class="footer-list">
+                    <li><strong>Nomor Admin:</strong><br><a href="https://wa.me/6281234567890" target="_blank">+62 812-3456-7890</a></li>
+                    <li><strong>Email:</strong><br>kelompok6.dm@gmail.com</li>
+                </ul>
+            </div>
+
+            <div>
+                <div class="footer-heading">MEDIA SOSIAL</div>
+                <p style="font-size:12px; color:#d4d4d8;">Pantau katalog dan promo terbaru kami:</p>
+                <a href="https://instagram.com" target="_blank" class="soc-link">Instagram</a>
+                <a href="https://facebook.com" target="_blank" class="soc-link">Facebook</a>
+            </div>
+        </div>
+        <div class="footer-copy">
+            &copy; 2026 NAMA TOKO — Kelompok 6 Digital Marketing.
+        </div>
+    </footer>
+
+    <script>
+        const products = [
+            {
+                id: 1,
+                member: "Anggota 1 (Azril)",
+                name: "No Void Minds FORMLOCK Oversized T-Shirt | Core",
+                price: 71600,
+                image: "images/produk1.png",
+                link: "https://s.shopee.co.id/5LCtoI97Ry",
+                ready: true,
+                desc: "Kaos oversized potongan tegas anti buncit yang nyaman dipakai harian.\n• Bahan jatuh & tidak mudah kusut\n• Pilihan warna netral serbaguna\n• Cocok untuk kasual maupun layering",
+                cta: "Stok varian terbatas — cek pilihan warna di Shopee sekarang."
+            },
+            {
+                id: 2,
+                member: "Anggota 1 (Azril)",
+                name: "KOUYOO Korean Vintage Cardigan Stripe / Cardigan Rajut Wanita 9 Warna",
+                price: 127999,
+                image: "images/produk2.png",
+                link: "https://s.shopee.co.id/80Df1Ed1JV",
+                ready: true,
+                desc: "Cardigan rajut motif garis bernuansa vintage dengan kancing depan.\n• Rajutan halus dan nyaman di kulit\n• Tersedia 9 opsi warna\n• Mudah dipadukan dengan rok atau celana panjang",
+                cta: "Pilih warna favoritmu sebelum kehabisan stok di Shopee."
+            },
+            {
+                id: 3,
+                member: "Anggota 1 (Azril)",
+                name: "Celana Jeans Baggy Loose Pants Gombrong Wanita - Highwaist OOTD Korean Style",
+                price: 85059,
+                image: "images/produk3.png",
+                link: "https://s.shopee.co.id/LoDn9U3HP",
+                ready: true,
+                desc: "Celana jeans potongan longgar highwaist untuk tampilan santai rapi.\n• Potongan loose fit leluasa bergerak\n• Model pinggang tinggi (highwaist)\n• Pas untuk kuliah, jalan santai, atau outfit harian",
+                cta: "Cek detail ukuran dan warna langsung di halaman Shopee."
+            },
+            {
+                id: 4,
+                member: "Anggota 1 (Azril)",
+                name: "Titik - Sandal Slide Slip On Pria Casual Empuk Nyaman Anti Slip",
+                price: 48400,
+                image: "images/produk4.png",
+                link: "https://s.shopee.co.id/8AX5B01A6N",
+                ready: true,
+                desc: "Sandal slip-on simpel dengan bantalan empuk dan sol anti-slip.\n• Ringan untuk pemakaian sehari-hari\n• Sol bertekstur anti licin\n• Desain kasual bersih",
+                cta: "Klik tombol di bawah untuk checkout sandal ini di Shopee."
+            },
+            {
+                id: 5,
+                member: "Anggota 1 (Azril)",
+                name: "NZL - Size 27 - 38 Celana Cargo Panjang Pria Slimfit",
+                price: 50350,
+                image: "images/produk5.png",
+                link: "https://s.shopee.co.id/4B0wMchJfx",
+                ready: true,
+                desc: "Celana cargo panjang pria berpotongan slimfit dengan saku samping.\n• Rentang ukuran lengkap size 27–38\n• Saku cargo fungsional\n• Nyaman dipakai beraktivitas",
+                cta: "Tentukan ukuranmu dan lanjutkan pesanan via Shopee."
+            }
+        ];
+
+        for (let i = 6; i <= 30; i++) {
+            const picNumber = Math.ceil(i / 5);
+            products.push({
+                id: i,
+                member: `Anggota ${picNumber}`,
+                name: `Slot #${i} — Produk Anggota ${picNumber}`,
+                price: 0,
+                image: "",
+                link: "",
+                ready: false,
+                desc: `Slot produk nomor ${i} milik Anggota ${picNumber}. Silakan lengkapi nama produk, harga Shopee, gambar, dan link saat data tim sudah siap.`,
+                cta: "Menunggu pembaruan dari anggota tim."
+            });
+        }
+
+        let stats = JSON.parse(localStorage.getItem("k6_editorial_stats")) || {
+            clicks: {},
+            transactions: []
+        };
+
+        function persistStats() {
+            localStorage.setItem("k6_editorial_stats", JSON.stringify(stats));
+        }
+
+        function rupiah(val) {
+            return "Rp " + Number(val).toLocaleString("id-ID");
+        }
+
+        function renderGrid(filter = "all") {
+            const container = document.getElementById("grid-30");
+            container.innerHTML = "";
+
+            let list = products;
+            if (filter === "ready") {
+                list = products.filter(item => item.ready);
+            } else if (filter !== "all") {
+                list = products.filter(item => item.member === filter);
+            }
+
+            document.getElementById("slot-summary").textContent = `Menampilkan ${list.length} dari 30 kotak`;
+
+            list.forEach(item => {
+                const card = document.createElement("article");
+                card.className = `card-item ${item.ready ? "" : "empty-card"}`;
+                card.onclick = () => openDetail(item);
+
+                const thumbContent = item.ready
+                    ? `<img src="${item.image}" alt="${item.name}">`
+                    : `<div class="empty-placeholder"><span class="slot-num">#${String(item.id).padStart(2, "0")}</span><small>Slot Kosong</small></div>`;
+
+                card.innerHTML = `
+                    <div class="card-thumb">
+                        <span class="pic-badge">${item.member}</span>
+                        ${thumbContent}
+                    </div>
+                    <div class="card-body">
+                        <div class="card-name">${item.name}</div>
+                        <div class="card-foot">
+                            <span class="card-price">${item.ready ? rupiah(item.price) : "Segera"}</span>
+                            <span class="card-cta-hint">${item.ready ? "Detail →" : "Kosong"}</span>
+                        </div>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function applyFilter(type, btn) {
+            document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+            btn.classList.add("active");
+            renderGrid(type);
+        }
+
+        function openDetail(item) {
+            const photoBox = document.getElementById("m-photo");
+            photoBox.innerHTML = item.ready
+                ? `<img src="${item.image}" alt="${item.name}">`
+                : `<div class="empty-placeholder"><span class="slot-num">#${String(item.id).padStart(2, "0")}</span><small>Belum ada foto</small></div>`;
+
+            document.getElementById("m-pic").textContent = item.member;
+            document.getElementById("m-title").textContent = item.name;
+            document.getElementById("m-price").textContent = item.ready ? rupiah(item.price) : "Belum diatur";
+            document.getElementById("m-desc").textContent = item.desc;
+            document.getElementById("m-cta").textContent = item.cta;
+
+            const btn = document.getElementById("m-btn");
+            if (item.ready) {
+                btn.style.display = "block";
+                btn.onclick = () => goShopee(item);
+            } else {
+                btn.style.display = "none";
+            }
+
+            document.getElementById("detail-modal").classList.add("open");
+        }
+
+        function goShopee(item) {
+            stats.clicks[item.id] = (stats.clicks[item.id] || 0) + 1;
+            persistStats();
+            refreshAdmin();
+            window.open(item.link, "_blank");
+        }
+
+        function closeModal(id) {
+            document.getElementById(id).classList.remove("open");
+        }
+
+        function openAdminGate() {
+            if (sessionStorage.getItem("k6_admin_ok") === "1") {
+                switchView("admin");
+            } else {
+                document.getElementById("login-modal").classList.add("open");
+            }
+        }
+
+        function checkLogin() {
+            const val = document.getElementById("pass-field").value;
+            if (val === "kelompok6") {
+                sessionStorage.setItem("k6_admin_ok", "1");
+                document.getElementById("pass-field").value = "";
+                closeModal("login-modal");
+                switchView("admin");
+            } else {
+                alert("Password salah. Gunakan: kelompok6");
+            }
+        }
+
+        function logoutAdmin() {
+            sessionStorage.removeItem("k6_admin_ok");
+            switchView("store");
+        }
+
+        function switchView(target) {
+            const isAdmin = target === "admin";
+            document.getElementById("store-view").style.display = isAdmin ? "none" : "block";
+            document.getElementById("admin-workspace").style.display = isAdmin ? "block" : "none";
+            if (isAdmin) refreshAdmin();
+            window.scrollTo(0, 0);
+        }
+
+        function refreshAdmin() {
+            const readyList = products.filter(p => p.ready);
+            document.getElementById("kpi-active").textContent = readyList.length;
+
+            const totalClicks = Object.values(stats.clicks).reduce((acc, n) => acc + n, 0);
+            document.getElementById("kpi-clicks").textContent = totalClicks;
+
+            const totalOmzet = stats.transactions.reduce((acc, t) => acc + t.subtotal, 0);
+            document.getElementById("kpi-tx").textContent = stats.transactions.length;
+            document.getElementById("kpi-omzet").textContent = rupiah(totalOmzet);
+
+            const perfBody = document.getElementById("perf-tbody");
+            perfBody.innerHTML = "";
+            readyList.forEach(p => {
+                const c = stats.clicks[p.id] || 0;
+                const sold = stats.transactions
+                    .filter(t => t.productId === p.id)
+                    .reduce((sum, t) => sum + t.qty, 0);
+
+                perfBody.innerHTML += `
+                    <tr>
+                        <td>${p.name}</td>
+                        <td>${p.member}</td>
+                        <td><strong>${c}</strong></td>
+                        <td>${sold} pcs</td>
+                    </tr>
+                `;
+            });
+
+            const sel = document.getElementById("select-prod");
+            sel.innerHTML = "";
+            readyList.forEach(p => {
+                sel.innerHTML += `<option value="${p.id}">${p.name} (${rupiah(p.price)})</option>`;
+            });
+
+            const txBody = document.getElementById("tx-tbody");
+            if (stats.transactions.length === 0) {
+                txBody.innerHTML = `<tr><td colspan="4" style="text-align:center; color:var(--muted);">Belum ada transaksi tercatat.</td></tr>`;
+            } else {
+                txBody.innerHTML = "";
+                for (let idx = stats.transactions.length - 1; idx >= 0; idx--) {
+                    const t = stats.transactions[idx];
+                    txBody.innerHTML += `
+                        <tr>
+                            <td>${t.time}</td>
+                            <td>${t.name} <strong>(×${t.qty})</strong></td>
+                            <td style="font-weight:700; color:var(--forest);">${rupiah(t.subtotal)}</td>
+                            <td><button class="btn-del-row" onclick="deleteTransaction(${idx})">Hapus</button></td>
+                        </tr>
+                    `;
+                }
+            }
+        }
+
+        function addTransaction() {
+            const prodId = parseInt(document.getElementById("select-prod").value, 10);
+            const qty = parseInt(document.getElementById("input-qty").value, 10);
+            if (!qty || qty < 1) return;
+
+            const prod = products.find(p => p.id === prodId);
+            const now = new Date();
+            const jam = now.toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit" });
+
+            stats.transactions.push({
+                productId: prod.id,
+                name: prod.name,
+                qty: qty,
+                subtotal: prod.price * qty,
+                time: jam
+            });
+
+            persistStats();
+            refreshAdmin();
+        }
+
+        function deleteTransaction(index) {
+            stats.transactions.splice(index, 1);
+            persistStats();
+            refreshAdmin();
+        }
+
+        function resetTransactions() {
+            if (stats.transactions.length === 0) return;
+            if (confirm("Hapus semua riwayat pembelian dan reset total omzet menjadi Rp 0?")) {
+                stats.transactions = [];
+                persistStats();
+                refreshAdmin();
+            }
+        }
+
+        function resetClicks() {
+            if (confirm("Reset semua jumlah klik produk menjadi 0?")) {
+                stats.clicks = {};
+                persistStats();
+                refreshAdmin();
+            }
+        }
+
+        renderGrid("all");
+    </script>
+</body>
+</html>
